@@ -592,10 +592,10 @@ input[type=range]{flex:1;accent-color:var(--gold);height:8px}
     volume=parseInt(this.value,10)/100; store('sg_volume',String(Math.round(volume*100)));
     ensureAudio(); applyVolume();
   });
-  var nick=store('sg_nick_v2')||'大坚果';
+  var nick=store('sg_nick_v3')||'小赵同学';
   $('nick').value=nick; $('nickShow').textContent=nick;
   $('nick').addEventListener('input',function(){
-    nick=this.value.trim()||'未填写'; store('sg_nick_v2',nick); $('nickShow').textContent=nick;
+    nick=this.value.trim()||'未填写'; store('sg_nick_v3',nick); $('nickShow').textContent=nick;
   });
   function syncBtns(){
     $('btnSound').classList.toggle('on',soundOn); $('pillSound').classList.toggle('on',soundOn);
