@@ -110,6 +110,8 @@ button.big{padding:clamp(13px,1.8vh,24px) clamp(34px,3.6vw,66px);font-size:clamp
 .row label{color:var(--dim);white-space:nowrap}
 input[type=text]{flex:1;min-width:0;background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:12px;
   color:var(--ink);padding:10px 14px;font:inherit;font-size:clamp(15px,1.2vw,19px);outline:none}
+.nick-ro{flex:1;min-width:0;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);padding:10px 14px;font:inherit;font-size:clamp(15px,1.2vw,19px);opacity:.9}
 input[type=range]{flex:1;accent-color:var(--gold);height:8px}
 .pill{border:2px solid var(--line);border-radius:999px;padding:8px 16px;background:rgba(255,255,255,.08);
   color:var(--ink);font-size:clamp(14px,1.1vw,18px);font-weight:700;cursor:pointer}
@@ -191,7 +193,7 @@ input[type=range]{flex:1;accent-color:var(--gold);height:8px}
 <div class="panel" id="panel">
   <button class="close" id="btnClose" title="关闭">×</button>
   <h2>设置 · 创作者信息</h2>
-  <div class="row"><label>创作者昵称</label><input type="text" id="nick" maxlength="20" placeholder="与理想社区昵称保持一致"></div>
+  <div class="row"><label>创作者昵称</label><span class="nick-ro" id="nickShowPanel"></span></div>
   <div class="row"><label>难度</label><button class="pill" id="pillDiff">标准</button></div>
   <div class="row"><label>音效音量</label><input type="range" id="volume" min="0" max="100" value="65"></div>
   <div class="row"><label>音效</label><button class="pill on" id="pillSound">开启</button></div>
@@ -592,11 +594,8 @@ input[type=range]{flex:1;accent-color:var(--gold);height:8px}
     volume=parseInt(this.value,10)/100; store('sg_volume',String(Math.round(volume*100)));
     ensureAudio(); applyVolume();
   });
-  var nick=store('sg_nick_v3')||'小赵同学';
-  $('nick').value=nick; $('nickShow').textContent=nick;
-  $('nick').addEventListener('input',function(){
-    nick=this.value.trim()||'未填写'; store('sg_nick_v3',nick); $('nickShow').textContent=nick;
-  });
+  var nick='跑跑跑跑跑跑';
+  $('nickShowPanel').textContent=nick; $('nickShow').textContent=nick;
   function syncBtns(){
     $('btnSound').classList.toggle('on',soundOn); $('pillSound').classList.toggle('on',soundOn);
     $('pillSound').textContent=soundOn?'开启':'关闭';
